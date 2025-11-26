@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>芊总 生日快乐 | 专属祝福</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        birthday: {
+                            pink: '#ff6b8b',
+                            yellow: '#ffd166',
+                            purple: '#a855f7',
+                            blue: '#3b82f6'
+                        },
+                    },
+                    fontFamily: {
+                        happy: ['"Comic Sans MS"', '"Bubblegum Sans"', 'cursive'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            }
+            .float-animation {
+                animation: float 3s ease-in-out infinite;
+            }
+            .glow {
+                box-shadow: 0 0 20px rgba(255,107,139,0.5);
+            }
+            .particle {
+                position: absolute;
+                border-radius: 50%;
+                pointer-events: none;
+                will-change: transform, opacity;
+                transform: translateZ(0);
+            }
+            .star {
+                position: absolute;
+                pointer-events: none;
+                will-change: transform, opacity;
+                transform: translateZ(0);
+            }
+            .color-flash {
+                animation: colorFlash 3s linear infinite;
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes colorFlash {
+            0% { background-image: linear-gradient(to right, #ff6b8b, #a855f7); }
+            33% { background-image: linear-gradient(to right, #a855f7, #ffd166); }
+            66% { background-image: linear-gradient(to right, #ffd166, #ff6b8b); }
+            100% { background-image: linear-gradient(to right, #ff6b8b, #a855f7); }
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+        /* effects.css 已提取到 assets/css/effects.css */
+    </style>
+    <link rel="stylesheet" href="assets/css/effects.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-birthday-blue/10 to-birthday-pink/10 relative">
+    <div id="particle-container" class="fixed inset-0 z-0"></div>
+    <div id="stars-container" class="fixed inset-0 z-0"></div>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <div class="balloon-container" id="balloon-container" aria-hidden="true"></div>
+
+    <div class="container mx-auto px-4 py-12 relative z-10 flex flex-col items-center justify-center min-h-screen">
+        <!-- 专属标题 -->
+        <div class="text-center mb-8">
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-happy font-bold text-transparent bg-clip-text text-shadow mb-4 color-flash title-sparkle">
+                芊总 生日快乐！
+            </h1>
+            <p class="text-[clamp(1rem,3vw,1.5rem)] text-gray-600 font-happy">
+                愿星光与好运常伴左右 🎂
+            </p >
+        </div>
+
+        <!-- 悬浮蛋糕 -->
+        <div class="float-animation mb-12">
+            <div class="w-64 h-64 mx-auto relative">
+                <div class="absolute bottom-0 w-full h-20 bg-birthday-yellow/80 rounded-t-3xl glow"></div>
+                <div class="absolute bottom-16 left-4 right-4 h-16 bg-birthday-pink/80 rounded-t-3xl"></div>
+                <div class="absolute bottom-28 left-8 right-8 h-12 bg-birthday-purple/80 rounded-t-3xl"></div>
+                <div class="absolute bottom-40 left-1/2 -translate-x-1/2 w-3 h-12 bg-white rounded-t-full">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-4 h-4 bg-birthday-yellow rounded-full shadow-[0_0_10px_rgba(255,209,102,0.8)]"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 芊总专属祝福卡片 -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 w-full max-w-md shadow-lg border border-pink-100">
+            <div class="text-center font-happy">
+                <p class="text-gray-700 text-lg mb-6">
+                    <i class="fa fa-heart text-birthday-pink mr-2" aria-hidden="true"></i>
+                    祝芊总生辰吉乐，
+                    万事顺遂，光芒万丈，
+                    每一岁都奔走在自己的热爱里！
+                    <i class="fa fa-star text-birthday-yellow ml-2" aria-hidden="true"></i>
+                </p>
+                <button id="wish-btn" class="bg-gradient-to-r from-birthday-pink to-birthday-purple text-white py-3 px-8 rounded-full font-bold hover:shadow-lg transition-all duration-300">
+                    点击领取专属祝福 <i class="fa fa-gift ml-2" aria-hidden="true"></i>
+                </button>
+                <button id="sound-toggle" class="sound-toggle" aria-pressed="true" aria-label="切换庆祝音效" title="切换庆祝音效">
+                    <!-- SVG 铃铛图标 -->
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C10.343 2 9 3.343 9 5v1.07C6.16 7.63 4 10.61 4 14v3l-1 1v1h18v-1l-1-1v-3c0-3.39-2.16-6.37-5-7.93V5c0-1.657-1.343-3-3-3z" fill="currentColor" opacity="0.95"/>
+                        <path d="M8 20a4 4 0 008 0" stroke="rgba(255,255,255,0.9)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-12 text-birthday-pink/60" aria-hidden="true">
+            <i class="fa fa-birthday-cake text-2xl mx-2" aria-hidden="true"></i>
+            <i class="fa fa-gift text-2xl mx-2" aria-hidden="true"></i>
+            <i class="fa fa-balloon text-2xl mx-2" aria-hidden="true"></i>
+            <i class="fa fa-confetti text-2xl mx-2" aria-hidden="true"></i>
+        </div>
+    </div>
+
+    <!-- 芊总专属弹窗 -->
+    <div id="wish-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 transform transition-all" role="document" tabindex="-1">
+            <div class="text-center">
+                <h2 class="text-2xl font-happy text-birthday-purple mb-4">致最酷的芊总</h2>
+                <p class="text-gray-600 mb-6">生日快乐！愿你永远自信闪耀，学业蒸蒸日上，生活温暖有趣，想要的都拥有，未期的都惊喜！</p >
+                <button id="close-modal" class="bg-birthday-blue text-white py-2 px-6 rounded-full font-bold">
+                    开心快乐
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 粒子与星星背景 — 优化：尊重 prefers-reduced-motion，使用 DocumentFragment 批量添加，按屏幕大小限制数量
+        const particleContainer = document.getElementById('particle-container');
+        const starsContainer = document.getElementById('stars-container');
+        const colors = ['#ff6b8b', '#ffd166', '#a855f7', '#3b82f6'];
+
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function createParticles(count) {
+            if (prefersReduced) return; // 用户选择减少动画
+            const frag = document.createDocumentFragment();
+            const maxCount = Math.max(0, Math.min(count, Math.floor(window.innerWidth / 8)));
+            for (let i = 0; i < maxCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 6 + 2;
+                const color = colors[(Math.random() * colors.length) | 0];
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const duration = Math.random() * 15 + 8;
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.backgroundColor = color;
+                particle.style.left = `${x}%`;
+                particle.style.top = `${y}%`;
+                particle.style.opacity = (Math.random() * 0.5 + 0.15).toFixed(2);
+                particle.style.animation = `float ${duration}s linear infinite`;
+
+                frag.appendChild(particle);
+            }
+            particleContainer.appendChild(frag);
+        }
+
+        function createStars(count) {
+            if (prefersReduced) return;
+            const frag = document.createDocumentFragment();
+            const maxCount = Math.max(0, Math.min(count, Math.floor(window.innerWidth / 20)));
+            for (let i = 0; i < maxCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 1;
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const duration = Math.random() * 3 + 2;
+
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.backgroundColor = '#fff';
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.borderRadius = '50%';
+                star.style.boxShadow = '0 0 10px rgba(255,255,255,0.8)';
+                star.style.animation = `twinkle ${duration}s ease-in-out infinite`;
+
+                frag.appendChild(star);
+            }
+            starsContainer.appendChild(frag);
+        }
+
+        // 初次生成，基于视口和设备像素比决定数量
+        createParticles(100);
+        createStars(50);
+
+        // 在窗口大小变化时，轻量重建（避免内存泄漏：清空容器）
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            if (prefersReduced) return;
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                particleContainer.innerHTML = '';
+                starsContainer.innerHTML = '';
+                createParticles(100);
+                createStars(50);
+            }, 250);
+        });
+
+        // 弹窗控制（改善：聚焦管理、键盘交互、aria-hidden 切换）
+        const wishBtn = document.getElementById('wish-btn');
+        const wishModal = document.getElementById('wish-modal');
+        const closeModal = document.getElementById('close-modal');
+        let lastFocused = null;
+
+        // Confetti canvas setup
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext && confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiRunning = false;
+
+        function resizeConfettiCanvas() {
+            if (!confettiCtx) return;
+            const dpr = window.devicePixelRatio || 1;
+            confettiCanvas.width = Math.max(300, Math.floor(window.innerWidth * dpr));
+            confettiCanvas.height = Math.max(300, Math.floor(window.innerHeight * dpr));
+            confettiCanvas.style.width = window.innerWidth + 'px';
+            confettiCanvas.style.height = window.innerHeight + 'px';
+            confettiCtx.scale(dpr, dpr);
+        }
+        resizeConfettiCanvas();
+        window.addEventListener('resize', resizeConfettiCanvas);
+
+        function drawHeartPath(ctx, x, y, size, angle = 0) {
+            // Draw a heart centered at (x,y) with given size
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(0, topCurveHeight);
+            ctx.bezierCurveTo(0, topCurveHeight - size / 2, -size, topCurveHeight - size / 2, -size, topCurveHeight);
+            ctx.bezierCurveTo(-size, topCurveHeight + size / 2, 0, topCurveHeight + size, 0, topCurveHeight + size * 1.3);
+            ctx.bezierCurveTo(0, topCurveHeight + size, size, topCurveHeight + size / 2, size, topCurveHeight);
+            ctx.bezierCurveTo(size, topCurveHeight - size / 2, 0, topCurveHeight - size / 2, 0, topCurveHeight);
+            ctx.closePath();
+            ctx.restore();
+        }
+
+        function launchConfetti(x = window.innerWidth / 2, y = window.innerHeight / 2, count = 24) {
+            if (!confettiCtx || window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const colorsLocal = ['#ff6b8b', '#ffd166', '#a855f7', '#3b82f6', '#fff', '#ff9fb1', '#ffcf8b'];
+            for (let i = 0; i < count; i++) {
+                const isHeart = Math.random() < 0.25; // 25% hearts
+                confettiParticles.push({
+                    x: x + (Math.random() - 0.5) * 120,
+                    y: y + (Math.random() - 0.5) * 60,
+                    vx: (Math.random() - 0.5) * 6,
+                    vy: (Math.random() - 2.5) * 6,
+                    size: Math.random() * 10 + 6,
+                    color: colorsLocal[(Math.random() * colorsLocal.length) | 0],
+                    ttl: 100 + Math.random() * 80,
+                    shape: isHeart ? 'heart' : 'ellipse',
+                    rot: (Math.random() - 0.5) * 2
+                });
+            }
+            if (!confettiRunning) runConfetti();
+        }
+
+        function runConfetti() {
+            confettiRunning = true;
+            const ctx = confettiCtx;
+            function frame() {
+                if (!confettiParticles.length) {
+                    confettiRunning = false;
+                    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                    return;
+                }
+                ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                    const p = confettiParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.15; // gravity
+                    p.rot += 0.02;
+                    p.ttl -= 1;
+                    ctx.fillStyle = p.color;
+                    if (p.shape === 'heart') {
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+                        ctx.scale(0.6, 0.6);
+                        ctx.beginPath();
+                        // draw simple heart path
+                        ctx.moveTo(0, -p.size / 2);
+                        ctx.bezierCurveTo(-p.size, -p.size * 1.1, -p.size, p.size * 0.4, 0, p.size);
+                        ctx.bezierCurveTo(p.size, p.size * 0.4, p.size, -p.size * 1.1, 0, -p.size / 2);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.restore();
+                    } else {
+                        ctx.beginPath();
+                        ctx.ellipse(p.x, p.y, p.size, p.size * 0.6, p.rot, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    if (p.ttl <= 0 || p.y > window.innerHeight + 50) confettiParticles.splice(i, 1);
+                }
+                requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        }
+
+        // 气球生成（简单）
+        const balloonContainer = document.getElementById('balloon-container');
+        function spawnBalloons(count = 6) {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const colorsLocal = ['#ff6b8b', '#ffd166', '#a855f7', '#3b82f6', '#ff9fb1'];
+            for (let i = 0; i < count; i++) {
+                const b = document.createElement('div');
+                b.className = 'balloon';
+                const left = Math.random() * 85 + 5;
+                const delay = Math.random() * 0.6;
+                const duration = 6 + Math.random() * 6;
+                b.style.left = left + '%';
+                b.style.background = colorsLocal[i % colorsLocal.length];
+                b.style.animationDuration = duration + 's';
+                b.style.animationDelay = delay + 's';
+                balloonContainer.appendChild(b);
+                // 自动移除以免堆积
+                setTimeout(() => {
+                    if (b && b.parentNode) b.parentNode.removeChild(b);
+                }, (duration + delay) * 1000 + 2000);
+            }
+        }
+
+        // 音效：WebAudio 简单庆祝短乐段（合成，无需外部资源）
+        let audioCtx = null;
+        let soundEnabled = true;
+        const soundToggle = document.getElementById('sound-toggle');
+        // 从 localStorage 读取偏好
+        try { const saved = localStorage.getItem('shengri_sound'); if (saved !== null) soundEnabled = saved === '1'; } catch(e){}
+        if (soundToggle) soundToggle.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playCelebrate() {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+            // 简单乐段：三个音的快速 arpeggio + bell-like tone
+            const now = audioCtx.currentTime;
+            // arpeggio
+            const freqs = [880, 1100, 660, 1320];
+            freqs.forEach((f, i) => {
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(f, now + i * 0.08);
+                g.gain.setValueAtTime(0, now + i * 0.08);
+                g.gain.linearRampToValueAtTime(0.12, now + i * 0.08 + 0.02);
+                g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.5);
+                o.connect(g).connect(audioCtx.destination);
+                o.start(now + i * 0.08);
+                o.stop(now + i * 0.08 + 0.6);
+            });
+            // bell
+            const bell = audioCtx.createOscillator();
+            const bellGain = audioCtx.createGain();
+            bell.type = 'triangle';
+            bell.frequency.setValueAtTime(1320, now + 0.02);
+            bell.frequency.exponentialRampToValueAtTime(660, now + 0.7);
+            bellGain.gain.setValueAtTime(0.0001, now + 0.02);
+            bellGain.gain.exponentialRampToValueAtTime(0.18, now + 0.07);
+            bellGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+            bell.connect(bellGain).connect(audioCtx.destination);
+            bell.start(now + 0.02);
+            bell.stop(now + 1.2);
+        }
+
+        if (soundToggle) {
+            soundToggle.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                soundToggle.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+                try { localStorage.setItem('shengri_sound', soundEnabled ? '1' : '0'); } catch(e){}
+            });
+        }
+
+        function openModal(e) {
+            lastFocused = document.activeElement;
+            wishModal.classList.remove('hidden');
+            wishModal.setAttribute('aria-hidden', 'false');
+            // 将焦点移动到对话框内的第一个可聚焦元素
+            closeModal.focus();
+            // 触发礼花和气球（若有事件位置，使用该位置，否则居中）
+            try {
+                const rect = document.body.getBoundingClientRect();
+                const x = (e && e.clientX) ? e.clientX : window.innerWidth / 2;
+                const y = (e && e.clientY) ? e.clientY : window.innerHeight / 3;
+                launchConfetti(x, y, 28);
+                spawnBalloons(6);
+            } catch (err) {
+                // ignore
+            }
+        }
+
+        function closeModalFn() {
+            wishModal.classList.add('hidden');
+            wishModal.setAttribute('aria-hidden', 'true');
+            if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+        }
+
+        wishBtn.addEventListener('click', openModal);
+        closeModal.addEventListener('click', closeModalFn);
+
+        // 点击模态框遮罩关闭
+        wishModal.addEventListener('click', (e) => {
+            if (e.target === wishModal) closeModalFn();
+        });
+
+        // ESC 键关闭
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' || e.key === 'Esc') {
+                if (!wishModal.classList.contains('hidden')) closeModalFn();
+            }
+        });
+    </script>
+</body>
+</html>

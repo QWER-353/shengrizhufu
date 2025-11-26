@@ -1,0 +1,212 @@
+/* effects.css — extracted from shengri.html */
+
+/* 礼花画布 */
+#confetti-canvas {
+    position: fixed;
+    pointer-events: none;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 60;
+}
+
+/* 气球样式 */
+.balloon-container {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 40vh;
+    pointer-events: none;
+    z-index: 20;
+}
+.balloon {
+    position: absolute;
+    bottom: -120px;
+    width: 48px;
+    height: 64px;
+    border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%;
+    opacity: 0.95;
+    transform-origin: center bottom;
+    animation: floatUp linear forwards;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+.balloon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -18px;
+    width: 2px;
+    height: 18px;
+    background: rgba(0,0,0,0.12);
+    transform: translateX(-50%);
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-140vh) rotate(20deg); opacity: 0.95; }
+}
+
+/* 标题闪光小装饰（微弱动态） */
+.title-sparkle {
+    position: relative;
+}
+.title-sparkle::after {
+    content: '';
+    position: absolute;
+    left: 10%;
+    top: -8%;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0));
+    border-radius: 50%;
+    filter: blur(2px);
+    animation: sparkle 3s infinite ease-in-out;
+    pointer-events: none;
+}
+@keyframes sparkle {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    50% { transform: scale(1.3); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0.6; }
+}
+
+/* 声音开关样式 */
+.sound-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background: rgba(0,0,0,0.06);
+    color: #fff;
+    margin-left: 8px;
+    cursor: pointer;
+    border: none;
+}
+.sound-toggle svg { width: 20px; height: 20px; }
+.sound-toggle[aria-pressed="true"] { background: linear-gradient(90deg,#ff6b8b,#a855f7); }
+
+/* 主界面精致化样式 */
+.main-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.6));
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(16,24,40,0.25), inset 0 1px 0 rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.6);
+    backdrop-filter: blur(8px) saturate(1.1);
+    transition: transform 0.45s cubic-bezier(.2,.9,.2,1), box-shadow 0.3s;
+}
+.main-card:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 18px 60px rgba(16,24,40,0.35); }
+.main-card .title { font-family: 'Playfair Display', serif; font-weight:700; color: rgba(18,18,18,0.95); }
+.main-card .subtitle { font-family: 'Poppins', sans-serif; color: rgba(60,60,60,0.8); }
+
+/* 专属按钮美化 */
+.btn-primary { display:inline-flex; align-items:center; gap:10px; padding:0.9rem 1.6rem; border-radius:999px; font-weight:700; box-shadow: 0 8px 30px rgba(168,85,247,0.12); border: none; cursor: pointer; }
+.btn-primary:active { transform: translateY(1px); }
+.btn-gradient { background: linear-gradient(90deg,#ff6b8b,#a855f7); color: #fff; }
+
+/* 主粒子画布样式 */
+#main-particles { z-index: 15; mix-blend-mode: screen; }
+
+
+/* 蛋糕样式 */
+.cake {
+    width: 16rem; /* 256px */
+    height: 16rem;
+    position: relative;
+    margin: 0 auto;
+}
+.cake-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 1.5rem 1.5rem 2rem 2rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+.cake-bottom { bottom: 0; width: 100%; height: 40%; background: linear-gradient(180deg,#ffd166,#ffc04d); }
+.cake-middle { bottom: 28%; width: 84%; height: 30%; background: linear-gradient(180deg,#ff6b8b,#ff4f6a); }
+.cake-top { bottom: 52%; width: 68%; height: 22%; background: linear-gradient(180deg,#a855f7,#7c3aed); }
+
+.cake .icing {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -6px;
+    width: 72%;
+    height: 18px;
+    background: linear-gradient(90deg,#fff 0%, rgba(255,255,255,0.9) 50%, #fff 100%);
+    border-radius: 12px;
+    filter: blur(0.4px);
+}
+
+/* 蜡烛 */
+.candle { position: absolute; bottom: 66%; width: 8px; height: 28px; border-radius: 3px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.candle .flame { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); width: 14px; height: 20px; filter: blur(0.2px); pointer-events: none; }
+@keyframes flame { 0% { transform: translateX(-50%) scale(0.9); opacity: 0.9 } 50% { transform: translateX(-50%) scale(1.05); opacity: 1 } 100% { transform: translateX(-50%) scale(0.95); opacity: 0.95 } }
+
+/* 蜡烛轻微摆动 */
+@keyframes candle-sway {
+    0% { transform: translateX(-50%) translateY(0) rotate(-2deg); }
+    50% { transform: translateX(-50%) translateY(-2px) rotate(2deg); }
+    100% { transform: translateX(-50%) translateY(0) rotate(-2deg); }
+}
+.candle { animation: sway 8s ease-in-out infinite; }
+.candle .body { width:100%; height:100%; border-radius:3px; }
+.candle.sway { animation: candle-sway 3s ease-in-out infinite; transform-origin: center bottom; }
+
+/* 音量滑块 */
+.volume-control { display: inline-flex; align-items: center; gap:8px; margin-left:8px; }
+.volume-control input[type='range'] { width: 120px; }
+
+/* 背景装饰：渐变层、散景与飘带 */
+#background-decor {
+    position: fixed;
+    inset: 0;
+    z-index: -20;
+    pointer-events: none;
+    overflow: hidden;
+    /* soft vignette + subtle radial blobs */
+    background-image: radial-gradient(circle at 20% 20%, rgba(255,235,238,0.06), transparent 10%), radial-gradient(circle at 80% 80%, rgba(255,249,230,0.04), transparent 12%);
+}
+.gradient-anim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255,107,139,0.06), rgba(168,85,247,0.05), rgba(255,209,102,0.04));
+    background-size: 300% 300%;
+    animation: gradientShift 14s ease-in-out infinite;
+    mix-blend-mode: screen;
+}
+@keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+.bokeh {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    filter: blur(12px);
+    pointer-events: none;
+    mix-blend-mode: screen;
+    animation: floatBokeh linear infinite;
+}
+@keyframes floatBokeh { 0% { transform: translateY(0) scale(1); opacity: 0.9 } 50% { transform: translateY(-30px) scale(1.1); opacity: 0.7 } 100% { transform: translateY(0) scale(1); opacity: 0.9 } }
+
+.ribbon {
+    position: absolute;
+    height: 36px;
+    border-radius: 18px;
+    opacity: 0.22;
+    filter: blur(6px);
+    pointer-events: none;
+    mix-blend-mode: screen;
+    transform-origin: center;
+    animation: ribbonFloat ease-in-out infinite;
+}
+@keyframes ribbonFloat { 0% { transform: translateY(0) rotate(var(--r,0deg)) } 50% { transform: translateY(-48px) rotate(calc(var(--r,0deg) + 8deg)) } 100% { transform: translateY(0) rotate(var(--r,0deg)) }
+}
+
+
+/* 音乐按钮 */
+.music-toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9999px; background: rgba(0,0,0,0.06); color: #fff; margin-left: 6px; cursor: pointer; border: none; }
+.music-toggle svg { width: 18px; height: 18px; }
+.music-toggle[aria-pressed="true"] { background: linear-gradient(90deg,#ffd166,#ff6b8b); }
+

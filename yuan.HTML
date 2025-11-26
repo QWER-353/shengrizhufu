@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>芊总 生日快乐 | 专属祝福</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        birthday: {
+                            pink: '#ff6b8b',
+                            yellow: '#ffd166',
+                            purple: '#a855f7',
+                            blue: '#3b82f6'
+                        },
+                    },
+                    fontFamily: {
+                        happy: ['"Comic Sans MS"', '"Bubblegum Sans"', 'cursive'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            }
+            .float-animation {
+                animation: float 3s ease-in-out infinite;
+            }
+            .glow {
+                box-shadow: 0 0 20px rgba(255,107,139,0.5);
+            }
+            .particle {
+                position: absolute;
+                border-radius: 50%;
+                pointer-events: none;
+            }
+            .star {
+                position: absolute;
+                pointer-events: none;
+            }
+            .color-flash {
+                animation: colorFlash 3s linear infinite;
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes colorFlash {
+            0% { background-image: linear-gradient(to right, #ff6b8b, #a855f7); }
+            33% { background-image: linear-gradient(to right, #a855f7, #ffd166); }
+            66% { background-image: linear-gradient(to right, #ffd166, #ff6b8b); }
+            100% { background-image: linear-gradient(to right, #ff6b8b, #a855f7); }
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-birthday-blue/10 to-birthday-pink/10 relative">
+    <div id="particle-container" class="fixed inset-0 z-0"></div>
+    <div id="stars-container" class="fixed inset-0 z-0"></div>
+
+    <div class="container mx-auto px-4 py-12 relative z-10 flex flex-col items-center justify-center min-h-screen">
+        <!-- 专属标题 -->
+        <div class="text-center mb-8">
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-happy font-bold text-transparent bg-clip-text text-shadow mb-4 color-flash">
+                芊总 生日快乐！
+            </h1>
+            <p class="text-[clamp(1rem,3vw,1.5rem)] text-gray-600 font-happy">
+                愿星光与好运常伴左右 🎂
+            </p >
+        </div>
+
+        <!-- 悬浮蛋糕 -->
+        <div class="float-animation mb-12">
+            <div class="w-64 h-64 mx-auto relative">
+                <div class="absolute bottom-0 w-full h-20 bg-birthday-yellow/80 rounded-t-3xl glow"></div>
+                <div class="absolute bottom-16 left-4 right-4 h-16 bg-birthday-pink/80 rounded-t-3xl"></div>
+                <div class="absolute bottom-28 left-8 right-8 h-12 bg-birthday-purple/80 rounded-t-3xl"></div>
+                <div class="absolute bottom-40 left-1/2 -translate-x-1/2 w-3 h-12 bg-white rounded-t-full">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-4 h-4 bg-birthday-yellow rounded-full shadow-[0_0_10px_rgba(255,209,102,0.8)]"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 芊总专属祝福卡片 -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 w-full max-w-md shadow-lg border border-pink-100">
+            <div class="text-center font-happy">
+                <p class="text-gray-700 text-lg mb-6">
+                    <<<<i class="fa fa-heart text-birthday-pink mr-2"></</</</i>
+                    祝芊总生辰吉乐，
+                    万事顺遂，光芒万丈，
+                    每一岁都奔走在自己的热爱里！
+                    <<<<i class="fa fa-star text-birthday-yellow ml-2"></</</</i>
+                </p >
+                <button id="wish-btn" class="bg-gradient-to-r from-birthday-pink to-birthday-purple text-white py-3 px-8 rounded-full font-bold hover:shadow-lg transition-all duration-300">
+                    点击领取专属祝福 <<<<i class="fa fa-gift ml-2"></</</</i>
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-12 text-birthday-pink/60">
+            <<<<i class="fa fa-birthday-cake text-2xl mx-2"></</</</i>
+            <<<<i class="fa fa-gift text-2xl mx-2"></</</i>
+            <<<<i class="fa fa-balloon text-2xl mx-2"></</</i>
+            <<<<i class="fa fa-confetti text-2xl mx-2"></</</i>
+        </div>
+    </div>
+
+    <!-- 芊总专属弹窗 -->
+    <div id="wish-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 transform transition-all">
+            <div class="text-center">
+                <h2 class="text-2xl font-happy text-birthday-purple mb-4">致最酷的芊总</h2>
+                <p class="text-gray-600 mb-6">生日快乐！愿你永远自信闪耀，学业蒸蒸日上，生活温暖有趣，想要的都拥有，未期的都惊喜！</p >
+                <button id="close-modal" class="bg-birthday-blue text-white py-2 px-6 rounded-full font-bold">
+                    开心快乐
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 粒子背景
+        const particleContainer = document.getElementById('particle-container');
+        const colors = ['#ff6b8b', '#ffd166', '#a855f7', '#3b82f6'];
+        
+        function createParticles(count) {
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 8 + 2;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const duration = Math.random() * 20 + 10;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.backgroundColor = color;
+                particle.style.left = `${x}%`;
+                particle.style.top = `${y}%`;
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                particle.style.animation = `float ${duration}s linear infinite`;
+                
+                particleContainer.appendChild(particle);
+            }
+        }
+        createParticles(100);
+
+        // 星星特效
+        const starsContainer = document.getElementById('stars-container');
+        
+        function createStars(count) {
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 3 + 1;
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const duration = Math.random() * 3 + 2;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.backgroundColor = '#fff';
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.borderRadius = '50%';
+                star.style.boxShadow = '0 0 10px rgba(255,255,255,0.8)';
+                star.style.animation = `twinkle ${duration}s ease-in-out infinite`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars(50);
+
+        // 弹窗控制
+        const wishBtn = document.getElementById('wish-btn');
+        const wishModal = document.getElementById('wish-modal');
+        const closeModal = document.getElementById('close-modal');
+        
+        wishBtn.addEventListener('click', () => {
+            wishModal.classList.remove('hidden');
+        });
+        
+        closeModal.addEventListener('click', () => {
+            wishModal.classList.add('hidden');
+        });
+        
+        wishModal.addEventListener('click', (e) => {
+            if (e.target === wishModal) {
+                wishModal.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
